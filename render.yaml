@@ -1,0 +1,36 @@
+services:
+  # Backend Web Service
+  - type: web
+    name: financetrack-api
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    rootDir: backend
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DB_PATH
+        value: ./data/finance.db
+
+  # Frontend Static Site
+  - type: static
+    name: financetrack-web
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    rootDir: frontend
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: financetrack-api
+          property: host
+    routingRules:
+      - route: /*
+        destination: /index.html
