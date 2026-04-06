@@ -1,0 +1,22 @@
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+logs/
+*.log
+
+# Dependencies
+node_modules/
+frontend/node_modules/
+
+# Build
+dist/
+build/
+frontend/dist/
+
+# Database and Env
+data/
+*.db
+.env
+frontend/.env
+.DS_Store
